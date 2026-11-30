@@ -44,10 +44,15 @@ brew install neovim
 brew install tree-sitter-cli # nvim-treesitter parser installs
 brew install grep
 brew install openssh
-# 3.8 replaced the command prompt's completion menu with an inline list; this
-# Mac runs 3.7c from the local jcanton/pinned tap (Formula/tmux@3.7c.rb), linked
-# with `brew link --force tmux@3.7c`.
-brew install tmux
+# 3.8 replaced the command prompt's completion menu with an inline list. Stay on
+# 3.7c through a local tap whose formula links back here, so `brew upgrade`
+# never sees a newer version.
+PINNED_TAP="$(brew --repository)/Library/Taps/jcanton/homebrew-pinned/Formula"
+mkdir -p "$PINNED_TAP"
+ln -sf "$(cd "$(dirname "$0")" && pwd)/Formula/tmux@3.7c.rb" "$PINNED_TAP/"
+brew uninstall --ignore-dependencies tmux 2>/dev/null
+brew install --build-from-source jcanton/pinned/tmux@3.7c
+brew link --force tmux@3.7c
 brew install php
 brew install gmp
 brew install ripgrep
