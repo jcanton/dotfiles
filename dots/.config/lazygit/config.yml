@@ -8,11 +8,19 @@ customCommands:
   # Worktrees go through ~/.local/bin/git-wt: always in <main repo>/.worktrees/,
   # with the icon4py setup (testdata/pyrightconfig links, uv sync) done.
 
+  # W and N: inside nvim ($NVIM), nvim switches to the new worktree too and
+  # reopens lazygit in it (lazygit_created in config/worktree.lua).
+
   # Worktree for a local branch (select a branch and press W)
   - key: "W"
     context: "localBranches"
     description: "Worktree for branch"
-    command: "git wt add {{ .SelectedLocalBranch.Name | quote }}"
+    command: >-
+      git wt add {{ .SelectedLocalBranch.Name | quote }} &&
+      if [ -n "$NVIM" ]; then
+      nvim --server "$NVIM" --remote-expr
+      "v:lua.require'config.worktree'.lazygit_created('$PWD', '{{ .SelectedLocalBranch.Name }}')"
+      >/dev/null; fi
     loadingText: "Creating worktree..."
 
   # Worktree from a branch name (press W anywhere). "owner:branch" (GitHub's
@@ -25,12 +33,16 @@ customCommands:
         title: "Branch name? (or owner:branch for a fork)"
         key: "Name"
         initialValue: ""
-    command: "git wt add {{ .Form.Name | quote }}"
+    command: >-
+      git wt add {{ .Form.Name | quote }} &&
+      if [ -n "$NVIM" ]; then
+      nvim --server "$NVIM" --remote-expr
+      "v:lua.require'config.worktree'.lazygit_created('$PWD', '{{ .Form.Name }}')"
+      >/dev/null; fi
     loadingText: "Creating worktree..."
 
   # New branch in a new worktree (press N anywhere), see git wt new.
-  # In a terminal for its questions. Inside nvim ($NVIM), nvim switches there
-  # too and reopens lazygit in it (lazygit_created in config/worktree.lua).
+  # In a terminal for its questions.
   - key: "N"
     context: "global"
     description: "New branch in worktree"

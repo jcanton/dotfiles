@@ -53,8 +53,10 @@ local function list(dir)
     return items
 end
 
--- Switch to the worktree `git wt new` made for branch.
-local function switch_to(branch, dir)
+-- Switch to the worktree `git wt new` or `add` made for name (a fork's
+-- owner:branch is checked out as branch).
+local function switch_to(name, dir)
+    local branch = name:gsub("^[^:]*:", "")
     for _, item in ipairs(list(dir) or {}) do
         if item.branch == branch then
             return M.switch(item.path)
@@ -63,29 +65,33 @@ local function switch_to(branch, dir)
     vim.notify("No worktree for " .. branch, vim.log.levels.WARN)
 end
 
--- `git wt new` a worktree for a new branch, in a terminal for its
--- questions, and switch to it.
+-- `git wt <cmd> name` in a terminal (for new's questions, add's fetch and uv
+-- sync), then switch to the worktree it made.
+local function make(cmd, name)
+    local term = Snacks.terminal.open({ "git", "wt", cmd, name }, { auto_close = false })
+    -- on failure the terminal stays open to show why
+    term:on("TermClose", function()
+        if vim.v.event.status == 0 then
+            term:close()
+            vim.schedule(function()
+                switch_to(name)
+            end)
+        end
+    end, { buf = true })
+end
+
+-- A worktree for a new branch.
 function M.new()
     vim.ui.input({ prompt = "New branch name: " }, function(name)
-        if not name or name == "" then
-            return
+        if name and name ~= "" then
+            make("new", name)
         end
-        local term = Snacks.terminal.open({ "git", "wt", "new", name }, { auto_close = false })
-        -- on failure the terminal stays open to show why
-        term:on("TermClose", function()
-            if vim.v.event.status == 0 then
-                term:close()
-                vim.schedule(function()
-                    switch_to(name)
-                end)
-            end
-        end, { buf = true })
     end)
 end
 
--- lazygit's N (lazygit/config.yml) calls this through $NVIM once `git wt new`
--- made the worktree for name in the repo at dir: close lazygit, switch nvim to
--- the worktree and reopen lazygit in it.
+-- lazygit's N and W (lazygit/config.yml) call this through $NVIM once
+-- `git wt new` or `add` made the worktree for name in the repo at dir: close
+-- lazygit, switch nvim to the worktree and reopen lazygit in it.
 function M.lazygit_created(dir, name)
     -- return to lazygit's remote call before killing it
     vim.schedule(function()
@@ -100,8 +106,10 @@ function M.lazygit_created(dir, name)
     end)
 end
 
--- Fuzzy-pick a worktree of the current repo and switch to it, or create one
--- with N (normal mode).
+-- Pick a worktree of the current repo and switch to it. A name matching none
+-- (branch or owner:branch) gets one with `git wt add`; N (normal mode) makes
+-- one for a new branch. Substring matching, not fuzzy, so that a new name
+-- does not pick an existing worktree.
 function M.pick()
     local items = list()
     if not items then
@@ -116,6 +124,7 @@ function M.pick()
         title = "Worktrees",
         items = items,
         layout = "select",
+        matcher = { fuzzy = false },
         format = function(item)
             return {
                 { item.branch, "SnacksPickerGitBranch" },
@@ -124,9 +133,14 @@ function M.pick()
             }
         end,
         confirm = function(picker, item)
+            local name = vim.trim(picker:filter().pattern)
             picker:close()
-            if item and item.path ~= current then
-                M.switch(item.path)
+            if item then
+                if item.path ~= current then
+                    M.switch(item.path)
+                end
+            elseif name ~= "" then
+                make("add", name)
             end
         end,
         actions = {
