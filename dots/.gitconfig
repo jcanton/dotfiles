@@ -97,8 +97,7 @@
 
 [core]
 
-    # Use custom `.gitignore` and `.gitattributes`.
-    excludesfile = ~/.gitignore
+    # Global ignores live in git's default ~/.config/git/ignore.
     attributesfile = ~/.gitattributes
 
     # Treat spaces before tabs and all kinds of trailing whitespace as an error.
