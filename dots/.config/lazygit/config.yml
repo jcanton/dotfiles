@@ -4,6 +4,14 @@ os:
   edit: '[ -z "$NVIM" ] && (nvim -- {{filename}}) || (nvim --server "$NVIM" --remote-send "q" && nvim --server "$NVIM" --remote {{filename}})'
   editAtLine: '[ -z "$NVIM" ] && (nvim +{{line}} -- {{filename}}) || (nvim --server "$NVIM" --remote-send "q" && nvim --server "$NVIM" --remote {{filename}} && nvim --server "$NVIM" --remote-send ":{{line}}<CR>")'
 
+keybinding:
+  # Vim-like: V selects a range of lines, y copies them (in the diff view).
+  # Where a view binds V or y itself (commits: paste, files/commits: copy
+  # menu), the view's binding wins.
+  universal:
+    toggleRangeSelect: [v, V]
+    copyToClipboard: [<c-o>, y]
+
 customCommands:
   # Worktrees go through ~/.local/bin/git-wt: always in <main repo>/.worktrees/,
   # with the icon4py setup (testdata/pyrightconfig links, uv sync) done.
