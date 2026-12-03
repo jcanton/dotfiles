@@ -28,15 +28,15 @@ customCommands:
     command: "git wt add {{ .Form.Name | quote }}"
     loadingText: "Creating worktree..."
 
-  # New or existing branch in a new worktree (press N anywhere), see git wt new.
+  # New branch in a new worktree (press N anywhere), see git wt new.
   # In a terminal for its questions. Inside nvim ($NVIM), nvim switches there
   # too and reopens lazygit in it (lazygit_created in config/worktree.lua).
   - key: "N"
     context: "global"
-    description: "New or existing branch in worktree"
+    description: "New branch in worktree"
     prompts:
       - type: "input"
-        title: "Branch name (new, existing or owner:branch)"
+        title: "New branch name"
         key: "Name"
         initialValue: ""
     command: >-

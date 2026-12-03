@@ -53,10 +53,8 @@ local function list(dir)
     return items
 end
 
--- Switch to the worktree `git wt new` made for name (a fork's owner:branch is
--- checked out as branch).
-local function switch_to(name, dir)
-    local branch = name:gsub("^[^:]*:", "")
+-- Switch to the worktree `git wt new` made for branch.
+local function switch_to(branch, dir)
     for _, item in ipairs(list(dir) or {}) do
         if item.branch == branch then
             return M.switch(item.path)
@@ -65,10 +63,10 @@ local function switch_to(name, dir)
     vim.notify("No worktree for " .. branch, vim.log.levels.WARN)
 end
 
--- `git wt new` a worktree for a new or existing branch, in a terminal for its
+-- `git wt new` a worktree for a new branch, in a terminal for its
 -- questions, and switch to it.
 function M.new()
-    vim.ui.input({ prompt = "Branch name (new, existing or owner:branch): " }, function(name)
+    vim.ui.input({ prompt = "New branch name: " }, function(name)
         if not name or name == "" then
             return
         end

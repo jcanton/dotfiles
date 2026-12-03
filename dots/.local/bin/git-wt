@@ -11,8 +11,8 @@
 #     New branch off <base> (default: the checked-out branch), in a worktree
 #     at <main repo>/.worktrees/<branch>, then `git wt setup` it. Without
 #     <base>, from a terminal and not on the default branch (main), asks
-#     whether to branch off the checked-out branch or main. If <branch>
-#     exists locally or on origin, or is <owner>:<branch>, does `add` instead.
+#     whether to branch off the checked-out branch or main. Fails if <branch>
+#     exists locally or on origin, or is <owner>:<branch>: use `add` for those.
 # git wt setup [<path>]
 #     icon4py worktrees only: link testdata, pyrightconfig.json and the
 #     untracked .claude/skills from the main repo, uv sync if there is no
@@ -102,12 +102,10 @@ checkout() {
 }
 
 new() {
-    # an existing branch, local or on origin (or a fork's owner:branch), is
-    # checked out with add instead
     if [ "${1#*:}" != "$1" ] || git show-ref --verify --quiet "refs/heads/$1" ||
         git ls-remote --exit-code --heads origin "$1" >/dev/null; then
-        add "$1"
-        return
+        echo "git wt: $1 is not a new branch, use git wt add" >&2
+        exit 1
     fi
     if [ -n "$2" ]; then
         base=$2
