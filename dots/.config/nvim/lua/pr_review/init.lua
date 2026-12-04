@@ -242,27 +242,16 @@ function M.hook_codediff()
     end
     hooked = true
 
-    -- codediff calls refresh.ready(tabpage) when a view finished rendering
-    -- (file switch, layout toggle, re-diff after an edit), and every diff goes
-    -- through view.render.render_diff: redraw our threads after either.
-    local refresh = require("codediff.ui.refresh")
-    local ready = refresh.ready
-    refresh.ready = function(tabpage, ...)
-        local ret = ready(tabpage, ...)
-        if M.reviews[tabpage] then
-            queue_sync(tabpage)
-        end
-        return ret
-    end
-    local view_render = require("codediff.ui.view.render")
-    local render_diff = view_render.render_diff
-    view_render.render_diff = function(...)
-        local ret = render_diff(...)
-        for tab in pairs(M.reviews) do
-            queue_sync(tab)
-        end
-        return ret
-    end
+    -- file switch, layout toggle, re-diff after an edit
+    vim.api.nvim_create_autocmd("User", {
+        group = vim.api.nvim_create_augroup("pr_review_render", { clear = true }),
+        pattern = "CodeDiffRender",
+        callback = function(ev)
+            if M.reviews[ev.data.tabpage] then
+                queue_sync(ev.data.tabpage)
+            end
+        end,
+    })
 
     -- compact mode folds everything far from a hunk; keep commented lines open
     local compact = require("codediff.ui.view.compact")
