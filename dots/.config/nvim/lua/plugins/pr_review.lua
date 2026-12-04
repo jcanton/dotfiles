@@ -5,7 +5,7 @@ return {
     {
         "esmuellert/codediff.nvim",
         -- pr_review hooks codediff internals: update deliberately
-        tag = "v4.0.6",
+        tag = "v4.2.2",
         -- build the diff library here instead of downloading an unverified binary
         build = "./build.sh",
         cmd = "CodeDiff",
@@ -66,19 +66,6 @@ return {
                 },
             },
         },
-    },
-    {
-        "folke/noice.nvim",
-        opts = function(_, opts)
-            opts.routes = opts.routes or {}
-            -- codediff's synced z keys miss the other pane's fold on a fold's
-            -- first line next to a deletion and log it; pr_review mirrors the
-            -- fold right after (see hook_codediff)
-            table.insert(opts.routes, {
-                filter = { event = "notify", find = "^%[codediff%] synced%-fold error" },
-                opts = { skip = true },
-            })
-        end,
     },
     {
         "nvim-lualine/lualine.nvim",

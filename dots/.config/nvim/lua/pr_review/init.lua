@@ -275,28 +275,6 @@ function M.hook_codediff()
         return foldexpr()
     end
 
-    -- codediff widens a pure insertion or deletion (an empty range) to one
-    -- line, so the side without lines shows a line too many below it and the
-    -- folds after it start one line apart. Treat the empty range as the
-    -- boundary it is, as esmuellert/codediff.nvim#512 does; drop this once
-    -- that is released.
-    compact.compute_visible_lines = function(changes, side, line_count, context_lines)
-        local visible = {}
-        for _, change in ipairs(changes) do
-            local range = change[side]
-            for l = math.max(1, range.start_line - context_lines), math.min(line_count, range.end_line - 1 + context_lines) do
-                visible[l] = true
-            end
-        end
-        return visible
-    end
-
-    -- codediff mirrors folds across the panes only for the z keys: a fold
-    -- opened by a search, l, a mark, undo, a jump or a click in the fold column
-    -- changes one side and the panes drift apart. Even the z keys miss on a
-    -- fold's first line next to a deleted line: codediff keeps one more line
-    -- of context open on one side, so that line maps to an unfolded line.
-
     -- Give the fold at `lnum` of diff pane `win` the same state (open or
     -- closed) in the other pane.
     local function mirror_fold(win, lnum)
@@ -378,19 +356,9 @@ function M.hook_codediff()
         return set_buf_keymap(tabpage, buf, mode, lhs, rhs, opts, ...)
     end
 
-    local function mirror_cursor_fold()
-        mirror_fold(vim.api.nvim_get_current_win(), vim.fn.line("."))
-    end
-
-    -- after every command (z keys included, for the line codediff misses),
-    -- once it is done: which-key replays the keys it waited on later
-    vim.api.nvim_create_autocmd("SafeState", {
-        group = vim.api.nvim_create_augroup("pr_review_folds", { clear = true }),
-        callback = mirror_cursor_fold,
-    })
-
     -- a click in the fold column toggles the fold without moving the cursor
-    -- (or in the other pane): mirror it right away, closing included
+    -- (or in the other pane), so codediff's CursorMoved sync never sees it:
+    -- mirror it right away, closing included
     local ok, statuscolumn = pcall(require, "snacks.statuscolumn")
     if ok then
         local click_fold = statuscolumn.click_fold
@@ -401,24 +369,6 @@ function M.hook_codediff()
                 mirror_fold(pos.winid, pos.line)
             end
             return ret
-        end
-    end
-
-    -- ]f / [f move the cursor in codediff's explorer window, which the file
-    -- tree replaces (hidden: winid nil, and nvim_win_is_valid(nil) throws)
-    local explorer = require("codediff.ui.explorer")
-    for _, name in ipairs({ "navigate_next", "navigate_prev" }) do
-        local navigate = explorer[name]
-        explorer[name] = function(view, ...)
-            if not (view and view.winid == nil) then
-                return navigate(view, ...)
-            end
-            view.winid = -1
-            local ok, err = pcall(navigate, view, ...)
-            view.winid = nil
-            if not ok then
-                error(err, 0)
-            end
         end
     end
 
