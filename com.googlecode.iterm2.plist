@@ -719,6 +719,8 @@
 	<string>A8E12701-D77B-4D59-9F1D-5F7392EA7A84</string>
 	<key>Default Browser Profile Guid</key>
 	<string>2D23AB11-9CE4-481C-8AFC-DFF35DE7306A</string>
+	<key>DisableWindowSizeSnap</key>
+	<true/>
 	<key>HapticFeedbackForEsc</key>
 	<false/>
 	<key>HideScrollbar</key>
@@ -1671,6 +1673,8 @@
 			</dict>
 			<key>Guid</key>
 			<string>A8E12701-D77B-4D59-9F1D-5F7392EA7A84</string>
+			<key>Height Percentage</key>
+			<integer>-1</integer>
 			<key>Horizontal Spacing</key>
 			<real>1</real>
 			<key>Idle Code</key>
@@ -1891,6 +1895,8 @@
 			<real>1</real>
 			<key>Visual Bell</key>
 			<true/>
+			<key>Width Percentage</key>
+			<integer>-1</integer>
 			<key>Window Type</key>
 			<integer>0</integer>
 			<key>Working Directory</key>
