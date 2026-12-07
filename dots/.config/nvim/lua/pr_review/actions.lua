@@ -480,6 +480,35 @@ local function select_file(ctx, dir, pred, what)
     notify("no other " .. what, vim.log.levels.WARN)
 end
 
+-- Delete the worktree buffer of a viewed file once no window shows it, unless
+-- it has unsaved changes or the file got unmarked in the meantime.
+local function close_viewed(review, path)
+    local name = review.root .. "/" .. path
+    local buf = vim.iter(vim.api.nvim_list_bufs()):find(function(b)
+        return vim.api.nvim_buf_get_name(b) == name
+    end)
+    if not buf then
+        return
+    end
+    local function close()
+        local file = review.files[path]
+        if vim.api.nvim_buf_is_valid(buf) and not vim.bo[buf].modified and file and file.viewed then
+            pcall(vim.api.nvim_buf_delete, buf, {})
+        end
+    end
+    if #vim.fn.win_findbuf(buf) == 0 then
+        return close()
+    end
+    -- still shown: wait for the switch to the next file, which may be async
+    vim.api.nvim_create_autocmd("BufHidden", {
+        buffer = buf,
+        once = true,
+        callback = function()
+            vim.schedule(close)
+        end,
+    })
+end
+
 ---@param path? string file to toggle, default: the shown one
 function M.viewed(ctx, path)
     local review = ctx.review
@@ -499,6 +528,9 @@ function M.viewed(ctx, path)
             select_file(ctx, 1, function(p)
                 return review.files[p] and not review.files[p].viewed
             end, "unviewed file")
+        end
+        if viewed and init().config.close_viewed then
+            close_viewed(review, path)
         end
     end)
 end

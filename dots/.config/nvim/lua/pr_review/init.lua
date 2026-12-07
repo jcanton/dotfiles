@@ -21,6 +21,7 @@ M.config = {
     box_width = 100,
     show_outdated = false, -- GitHub hides outdated threads in the diff too
     advance_on_viewed = true, -- marking a file viewed opens the next unviewed one
+    close_viewed = true, -- and deletes its buffer once no window shows it
     refetch_after = 120, -- seconds: entering a review tab refetches older data
     keys = {
         menu = "<CR>",
