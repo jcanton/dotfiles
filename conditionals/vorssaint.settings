@@ -22,41 +22,66 @@
 		<true/>
 		<key>audioPriorityDeviceNames</key>
 		<dict>
+			<key>10AC32A1-0000-0000-341D-0104B5502178</key>
+			<string>DELL U3419W</string>
 			<key>10ACB541-0000-0000-161F-0104B53C2278</key>
 			<string>DELL U2720Q</string>
 			<key>2C-BE-EE-BD-68-60:input</key>
 			<string>Nothing Ear (3a)</string>
 			<key>2C-BE-EE-BD-68-60:output</key>
 			<string>Nothing Ear (3a)</string>
+			<key>38A30A33-0000-0000-301F-0103808F5078</key>
+			<string>M651</string>
+			<key>58-18-62-AD-A9-27:input</key>
+			<string>WF-1000XM5</string>
+			<key>58-18-62-AD-A9-27:output</key>
+			<string>WF-1000XM5</string>
+			<key>AppleUSBAudioEngine:Nureva Inc.:HDL200:AF021Y20W400282 :1,2</key>
+			<string>HDL200</string>
 			<key>AppleUSBAudioEngine:Shure Inc:Shure MV7:1113000:2,1</key>
 			<string>Shure MV7</string>
 			<key>AppleUSBAudioEngine:Unknown Manufacturer:C922 Pro Stream Webcam:656E92BF:3</key>
 			<string>C922 Pro Stream Webcam</string>
+			<key>AppleUSBAudioEngine:Unknown Manufacturer:HD Pro Webcam C920:1110000:3</key>
+			<string>HD Pro Webcam C920</string>
+			<key>BC-87-FA-A1-1D-94:input</key>
+			<string>Earmuffs</string>
+			<key>BC-87-FA-A1-1D-94:output</key>
+			<string>BC-87-FA-A1-1D-94:output</string>
 			<key>BuiltInHeadphoneOutputDevice</key>
 			<string>External Headphones</string>
 			<key>BuiltInMicrophoneDevice</key>
-			<string>MacBook Pro Microphone</string>
+			<string>MacBook Air Microphone</string>
 			<key>BuiltInSpeakerDevice</key>
-			<string>MacBook Pro Speakers</string>
+			<string>MacBook Air Speakers</string>
 		</dict>
 		<key>audioPriorityInputEnabled</key>
 		<true/>
 		<key>audioPriorityInputUIDs</key>
 		<array>
+			<string>58-18-62-AD-A9-27:input</string>
+			<string>BC-87-FA-A1-1D-94:input</string>
 			<string>AppleUSBAudioEngine:Shure Inc:Shure MV7:1113000:2,1</string>
 			<string>2C-BE-EE-BD-68-60:input</string>
 			<string>BuiltInMicrophoneDevice</string>
 			<string>AppleUSBAudioEngine:Unknown Manufacturer:C922 Pro Stream Webcam:656E92BF:3</string>
+			<string>AppleUSBAudioEngine:Unknown Manufacturer:HD Pro Webcam C920:1110000:3</string>
+			<string>AppleUSBAudioEngine:Nureva Inc.:HDL200:AF021Y20W400282 :1,2</string>
 		</array>
 		<key>audioPriorityOutputEnabled</key>
 		<true/>
 		<key>audioPriorityOutputUIDs</key>
 		<array>
+			<string>58-18-62-AD-A9-27:output</string>
+			<string>BC-87-FA-A1-1D-94:output</string>
 			<string>AppleUSBAudioEngine:Shure Inc:Shure MV7:1113000:2,1</string>
 			<string>BuiltInHeadphoneOutputDevice</string>
 			<string>2C-BE-EE-BD-68-60:output</string>
 			<string>BuiltInSpeakerDevice</string>
 			<string>10ACB541-0000-0000-161F-0104B53C2278</string>
+			<string>10AC32A1-0000-0000-341D-0104B5502178</string>
+			<string>AppleUSBAudioEngine:Nureva Inc.:HDL200:AF021Y20W400282 :1,2</string>
+			<string>38A30A33-0000-0000-301F-0103808F5078</string>
 		</array>
 		<key>autoCheckUpdates</key>
 		<true/>
@@ -77,6 +102,8 @@
 		<true/>
 		<key>brightnessControlEnabled</key>
 		<true/>
+		<key>brightnessDisplayNames</key>
+		<dict/>
 		<key>brightnessKeyStep</key>
 		<string>standard</string>
 		<key>brightnessKeysEnabled</key>
@@ -159,8 +186,16 @@
 		<false/>
 		<key>commandBarDisabledSources</key>
 		<string></string>
+		<key>commandBarEmojiApprovedShortcut</key>
+		<string></string>
+		<key>commandBarEmojiShortcut</key>
+		<string>control+command:49</string>
+		<key>commandBarEmojiShortcutEnabled</key>
+		<false/>
 		<key>commandBarEmojiSkinTone</key>
 		<string></string>
+		<key>commandBarEmojiTileSize</key>
+		<string>medium</string>
 		<key>commandBarFileIgnores</key>
 		<string></string>
 		<key>commandBarHidden</key>
@@ -269,6 +304,8 @@
 		<false/>
 		<key>featureAvailable.finderCutPaste</key>
 		<true/>
+		<key>featureAvailable.finderNewFile</key>
+		<false/>
 		<key>featureAvailable.finderRename</key>
 		<false/>
 		<key>featureAvailable.focusFollowsMouse</key>
@@ -288,7 +325,7 @@
 		<key>featureAvailable.micMute</key>
 		<false/>
 		<key>featureAvailable.middleClick</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.mixer</key>
 		<true/>
 		<key>featureAvailable.monitorCPU</key>
@@ -314,31 +351,31 @@
 		<key>featureAvailable.musicBlock</key>
 		<true/>
 		<key>featureAvailable.notch</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchAccessories</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchAgents</key>
 		<false/>
 		<key>featureAvailable.notchCalendar</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchDownloads</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchGestures</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchLiveEqualizer</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchLyrics</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchMascot</key>
 		<false/>
 		<key>featureAvailable.notchNotifications</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchQueue</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchTimer</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchWatch</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.pastePlain</key>
 		<true/>
 		<key>featureAvailable.portManager</key>
@@ -399,6 +436,14 @@
 		<true/>
 		<key>finderCutPasteShowHUD</key>
 		<true/>
+		<key>finderNewFileCustomItems</key>
+		<string>[]</string>
+		<key>finderNewFileEnabled</key>
+		<false/>
+		<key>finderNewFileItems</key>
+		<string></string>
+		<key>finderNewFileKinds</key>
+		<string>txt,md,docx,xlsx,pptx</string>
 		<key>finderPasteImageAsFile</key>
 		<false/>
 		<key>finderRenameEnabled</key>
@@ -426,7 +471,7 @@
 		<key>keepAwakeActiveIcon</key>
 		<string>vorssaint</string>
 		<key>keepAwakeAllowDisplaySleep</key>
-		<true/>
+		<false/>
 		<key>keepAwakeAutoStart</key>
 		<false/>
 		<key>keepAwakeAutomationRequireAll</key>
@@ -443,6 +488,8 @@
 		<integer>5</integer>
 		<key>keepAwakePauseWhenLocked</key>
 		<false/>
+		<key>keepAwakePowerDisconnectDelaySeconds</key>
+		<integer>0</integer>
 		<key>keepAwakeRightClickToggle</key>
 		<false/>
 		<key>keepAwakeRunningAppBundleIDs</key>
@@ -476,7 +523,7 @@
 		<key>killProcessSortBy</key>
 		<string>cpu</string>
 		<key>lastUpdateIntroVersion</key>
-		<string>3.4.4</string>
+		<string>3.4.6</string>
 		<key>launchAtLoginWanted</key>
 		<true/>
 		<key>linearScrollEnabled</key>
@@ -619,6 +666,8 @@
 		<integer>70</integer>
 		<key>menuBarUsageBarNormalColor</key>
 		<string>#64D2FF</string>
+		<key>micMuteFollowCallApps</key>
+		<false/>
 		<key>micMuteMenuBarIndicator</key>
 		<true/>
 		<key>micMuteShortcut</key>
@@ -626,7 +675,7 @@
 		<key>micMuteShortcutEnabled</key>
 		<false/>
 		<key>middleClickEnabled</key>
-		<false/>
+		<true/>
 		<key>middleClickExceptions</key>
 		<array/>
 		<key>middleClickTapFingers</key>
@@ -789,6 +838,8 @@
 		<true/>
 		<key>notchAgentsCopilot</key>
 		<true/>
+		<key>notchAgentsCursor</key>
+		<true/>
 		<key>notchAgentsDailyBudget</key>
 		<real>0.0</real>
 		<key>notchAgentsEnabled</key>
@@ -833,6 +884,8 @@
 		<true/>
 		<key>notchCalendarExcluded</key>
 		<array/>
+		<key>notchCalendarJoinButton</key>
+		<false/>
 		<key>notchCalendarTimeLeft</key>
 		<false/>
 		<key>notchCalendarWeekNumbers</key>
@@ -857,6 +910,8 @@
 		<true/>
 		<key>notchCloseDelay</key>
 		<real>0.18</real>
+		<key>notchCloseOnPointerExit</key>
+		<false/>
 		<key>notchCommandBar</key>
 		<true/>
 		<key>notchCommandBarStyle</key>
@@ -878,15 +933,15 @@
 		<key>notchDragReveal</key>
 		<true/>
 		<key>notchEnabled</key>
-		<false/>
+		<true/>
 		<key>notchGesturesEnabled</key>
 		<true/>
 		<key>notchHapticFeedback</key>
 		<true/>
 		<key>notchHiddenControls</key>
-		<string>keyboardLight,microphone,screenshot,recording,speedTest,panel,commandBar,scratchpad</string>
+		<string>commandBar,microphone,panel,recording,scratchpad,screenshot,speedTest</string>
 		<key>notchHiddenModules</key>
-		<string></string>
+		<string>notifications</string>
 		<key>notchHiddenShowsActivity</key>
 		<false/>
 		<key>notchHideInCaptures</key>
@@ -921,10 +976,12 @@
 		<true/>
 		<key>notchKeyboardLightControlHidden</key>
 		<true/>
+		<key>notchLevelBelow</key>
+		<false/>
 		<key>notchLiquidGlassEnabled</key>
 		<false/>
 		<key>notchLiveEqualizer</key>
-		<false/>
+		<true/>
 		<key>notchLockScreen</key>
 		<false/>
 		<key>notchLockSounds</key>
@@ -940,7 +997,7 @@
 		<key>notchLowBatteryTint</key>
 		<false/>
 		<key>notchLyricsEnabled</key>
-		<true/>
+		<false/>
 		<key>notchLyricsOnline</key>
 		<false/>
 		<key>notchMascotEnabled</key>
@@ -970,9 +1027,9 @@
 		<key>notchMusicShowVolume</key>
 		<false/>
 		<key>notchNotificationsEnabled</key>
-		<true/>
-		<key>notchOpenOnHover</key>
 		<false/>
+		<key>notchOpenOnHover</key>
+		<true/>
 		<key>notchOpensActivity</key>
 		<true/>
 		<key>notchOutlineEnabled</key>
@@ -996,6 +1053,12 @@
 		</data>
 		<key>notchQuickPanel</key>
 		<true/>
+		<key>notchRestingGlass</key>
+		<false/>
+		<key>notchRestingGlassFrost</key>
+		<real>1.0</real>
+		<key>notchRestingGlassTint</key>
+		<real>0.35</real>
 		<key>notchReturnHome</key>
 		<false/>
 		<key>notchScratchpad</key>
@@ -1302,6 +1365,12 @@
 		<false/>
 		<key>screenOCRShowCaptureMenuOnShortcut</key>
 		<true/>
+		<key>screenQRShortcut</key>
+		<string>control+option+command:11</string>
+		<key>screenQRShortcutEnabled</key>
+		<false/>
+		<key>screenQRShowCaptureMenuOnShortcut</key>
+		<false/>
 		<key>screenshotAddToShelf</key>
 		<false/>
 		<key>screenshotAnnotationShadows</key>
@@ -1317,7 +1386,7 @@
 		<key>screenshotCopyImageOnly</key>
 		<false/>
 		<key>screenshotCopyToClipboard</key>
-		<false/>
+		<true/>
 		<key>screenshotDefaultAction</key>
 		<string></string>
 		<key>screenshotDelay</key>
@@ -1363,7 +1432,7 @@
 		<key>screenshotLastTextSize</key>
 		<integer>19</integer>
 		<key>screenshotLastTool</key>
-		<string>freehand</string>
+		<string>arrow</string>
 		<key>screenshotLoupeDefaultZoom</key>
 		<real>1.0</real>
 		<key>screenshotLoupeRememberZoom</key>
@@ -1454,6 +1523,8 @@
 		<true/>
 		<key>shelfShakeToOpen</key>
 		<true/>
+		<key>shelfShiftToOpen</key>
+		<false/>
 		<key>shelfShortcut</key>
 		<string>control+option+command:2</string>
 		<key>shelfShortcutAddsFinderSelection</key>
@@ -1499,7 +1570,7 @@
 		<key>superKeySource</key>
 		<string>capsLock</string>
 		<key>supportUpdateIntroVersion</key>
-		<string>3.4.4-support</string>
+		<string>3.4.6-support</string>
 		<key>switcherAllWindowsShortcut</key>
 		<string>option:48</string>
 		<key>switcherAllWindowsShortcutEnabled</key>
@@ -1724,7 +1795,7 @@
 		<false/>
 	</dict>
 	<key>vorssaintBackupAppVersion</key>
-	<string>3.4.4</string>
+	<string>3.4.6</string>
 	<key>vorssaintBackupVersion</key>
 	<integer>1</integer>
 </dict>
