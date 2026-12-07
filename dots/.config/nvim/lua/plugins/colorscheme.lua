@@ -23,11 +23,14 @@ return {
     { "shaunsingh/solarized.nvim", lazy = true },
     -- { "ishan9299/nvim-solarized-lua" },
 
+    -- Dark style; the light one (`day`) follows the terminal's background.
+    { "folke/tokyonight.nvim", opts = { style = "storm" } },
+
     -- Configure LazyVim to load gruvbox
     {
         "LazyVim/LazyVim",
         opts = {
-            colorscheme = "tokyonight-day",
+            colorscheme = "tokyonight",
         },
     },
 }
