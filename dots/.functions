@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-# Pull the dotfiles and agent-config; their git hooks link what the pulls add.
+# Pull the dotfiles and agent-config, then push their local commits. Their git
+# hooks link what the pulls add.
 # On a Mac with Vorssaint, commit its settings first, so the pull rebases them
 # onto another Mac's, and import the result if the pull changed it.
 function dotsync() {
@@ -28,8 +29,16 @@ function dotsync() {
     if [ -n "$saved" ] && [ "$saved" != "$(git -C "$dotfiles" rev-parse "HEAD:$settings")" ]; then
         vorssaint-load
     fi
+    _dotsync_push "$dotfiles" || return
     echo "agent-config:"
-    git -C "${dotfiles%/*}/agent-config" pull
+    git -C "${dotfiles%/*}/agent-config" pull || return
+    _dotsync_push "${dotfiles%/*}/agent-config"
+}
+_dotsync_push() {
+    # A push with nothing to send still costs a round trip
+    if [ -n "$(git -C "$1" rev-list '@{u}..')" ]; then
+        git -C "$1" push
+    fi
 }
 
 # Create a new directory and enter it

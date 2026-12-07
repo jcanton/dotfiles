@@ -11,7 +11,7 @@ A shell-script-based dotfiles manager. `bootstrap.sh` symlinks the files tracked
 | Task | Command |
 |---|---|
 | Install / re-link dotfiles | `./bootstrap.sh` (executed, never sourced; `--dry-run` previews) |
-| Update | `dotsync` (in `.functions`) pulls this repo and agent-config; the post-merge/post-rewrite hooks bootstrap installs re-run `bootstrap.sh --links-only` and agent-config's `install.sh --force` |
+| Update | `dotsync` (in `.functions`) pulls this repo and agent-config, then pushes their local commits; the post-merge/post-rewrite hooks bootstrap installs re-run `bootstrap.sh --links-only` and agent-config's `install.sh --force` |
 | Install Homebrew packages | `bash do_not_move/brew.sh` (manual, one-time; not called by bootstrap) |
 
 ## Directory layout
