@@ -941,7 +941,7 @@
 		<key>notchHiddenControls</key>
 		<string>commandBar,microphone,panel,recording,scratchpad,screenshot,speedTest</string>
 		<key>notchHiddenModules</key>
-		<string>notifications</string>
+		<string>clipboard,notifications</string>
 		<key>notchHiddenShowsActivity</key>
 		<false/>
 		<key>notchHideInCaptures</key>
