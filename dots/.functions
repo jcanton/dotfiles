@@ -1,14 +1,35 @@
 #!/usr/bin/env bash
 
-# Pull the dotfiles and agent-config; their git hooks link what the pulls add
+# Pull the dotfiles and agent-config; their git hooks link what the pulls add.
+# On a Mac with Vorssaint, commit its settings first, so the pull rebases them
+# onto another Mac's, and import the result if the pull changed it.
 function dotsync() {
-    local dotfiles repo
+    local dotfiles settings saved
     dotfiles=$(readlink ~/.functions)
     dotfiles=${dotfiles%/dots/.functions}
-    for repo in "$dotfiles" "$(dirname "$dotfiles")/agent-config"; do
-        echo "${repo##*/}:"
-        git -C "$repo" pull || return
-    done
+    settings=conditionals/vorssaint.settings
+    if [ -x "${_vorssaint_bin-}" ]; then
+        # An export would overwrite a conflict being resolved or a manual edit.
+        if ! git -C "$dotfiles" diff --quiet HEAD -- "$settings"; then
+            echo "$settings has uncommitted changes: commit or discard them first."
+            return 1
+        fi
+        vorssaint-save >/dev/null || return
+        if ! git -C "$dotfiles" diff --quiet -- "$settings"; then
+            git -C "$dotfiles" commit -m "vorssaint: settings from $(hostname -s)" -- "$settings" || return
+        fi
+        saved=$(git -C "$dotfiles" rev-parse "HEAD:$settings")
+    fi
+    echo "${dotfiles##*/}:"
+    if ! git -C "$dotfiles" pull; then
+        [ -n "$saved" ] && echo "If $settings conflicted: resolve it, git rebase --continue, then vorssaint-load."
+        return 1
+    fi
+    if [ -n "$saved" ] && [ "$saved" != "$(git -C "$dotfiles" rev-parse "HEAD:$settings")" ]; then
+        vorssaint-load
+    fi
+    echo "agent-config:"
+    git -C "${dotfiles%/*}/agent-config" pull
 }
 
 # Create a new directory and enter it

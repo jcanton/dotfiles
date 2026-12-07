@@ -36,6 +36,8 @@ alias skim="/Applications/Skim.app/Contents/MacOS/Skim"
 # Vorssaint: share settings between Macs through conditionals/vorssaint.settings.
 # vorssaint-save exports this Mac's settings into the repo (commit and push them);
 # vorssaint-load replaces this Mac's settings with the file and restarts the app.
+# dotsync runs both: it commits a save that changed the file, and loads after a
+# pull that changed it.
 _vorssaint_bin=/Applications/Vorssaint.app/Contents/MacOS/Vorssaint
 _vorssaint_file() {
     local dotfiles
