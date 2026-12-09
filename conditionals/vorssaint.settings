@@ -37,23 +37,25 @@
 			<key>58-18-62-AD-A9-27:output</key>
 			<string>WF-1000XM5</string>
 			<key>AppleUSBAudioEngine:Nureva Inc.:HDL200:AF021Y20W400282 :1,2</key>
-			<string>HDL200</string>
+			<string>AppleUSBAudioEngine:Nureva Inc.:HDL200:AF021Y20W400282 :1,2</string>
 			<key>AppleUSBAudioEngine:Shure Inc:Shure MV7:1113000:2,1</key>
 			<string>Shure MV7</string>
 			<key>AppleUSBAudioEngine:Unknown Manufacturer:C922 Pro Stream Webcam:656E92BF:3</key>
 			<string>C922 Pro Stream Webcam</string>
 			<key>AppleUSBAudioEngine:Unknown Manufacturer:HD Pro Webcam C920:1110000:3</key>
 			<string>HD Pro Webcam C920</string>
+			<key>AppleUSBAudioEngine:Unknown Manufacturer:HD Pro Webcam C920:F72175AF:3</key>
+			<string>HD Pro Webcam C920</string>
 			<key>BC-87-FA-A1-1D-94:input</key>
 			<string>Earmuffs</string>
 			<key>BC-87-FA-A1-1D-94:output</key>
-			<string>BC-87-FA-A1-1D-94:output</string>
+			<string>Earmuffs</string>
 			<key>BuiltInHeadphoneOutputDevice</key>
 			<string>External Headphones</string>
 			<key>BuiltInMicrophoneDevice</key>
-			<string>MacBook Pro Microphone</string>
+			<string>MacBook Air Microphone</string>
 			<key>BuiltInSpeakerDevice</key>
-			<string>MacBook Pro Speakers</string>
+			<string>MacBook Air Speakers</string>
 		</dict>
 		<key>audioPriorityInputEnabled</key>
 		<true/>
@@ -67,6 +69,7 @@
 			<string>AppleUSBAudioEngine:Unknown Manufacturer:C922 Pro Stream Webcam:656E92BF:3</string>
 			<string>AppleUSBAudioEngine:Unknown Manufacturer:HD Pro Webcam C920:1110000:3</string>
 			<string>AppleUSBAudioEngine:Nureva Inc.:HDL200:AF021Y20W400282 :1,2</string>
+			<string>AppleUSBAudioEngine:Unknown Manufacturer:HD Pro Webcam C920:F72175AF:3</string>
 		</array>
 		<key>audioPriorityOutputEnabled</key>
 		<true/>
@@ -873,7 +876,7 @@
 		<key>notchBattery</key>
 		<true/>
 		<key>notchBrightness</key>
-		<true/>
+		<false/>
 		<key>notchBrowserCovers</key>
 		<false/>
 		<key>notchCalendarCountdown</key>
@@ -941,7 +944,7 @@
 		<key>notchHiddenControls</key>
 		<string>commandBar,microphone,panel,recording,scratchpad,screenshot,speedTest</string>
 		<key>notchHiddenModules</key>
-		<string>clipboard,notifications</string>
+		<string>captures,clipboard,notifications</string>
 		<key>notchHiddenShowsActivity</key>
 		<false/>
 		<key>notchHideInCaptures</key>
@@ -1092,7 +1095,7 @@
 		<key>notchTranslucentBackground</key>
 		<false/>
 		<key>notchVolume</key>
-		<true/>
+		<false/>
 		<key>notchWatchCondition</key>
 		<string>changes</string>
 		<key>notchWatchEnabled</key>
@@ -1402,9 +1405,9 @@
 		<key>screenshotFreeze</key>
 		<true/>
 		<key>screenshotFullScreenShortcut</key>
-		<string>control+option+command:20</string>
+		<string>shift+command:23</string>
 		<key>screenshotFullScreenShortcutEnabled</key>
-		<false/>
+		<true/>
 		<key>screenshotHideVorssaintWindows</key>
 		<true/>
 		<key>screenshotHighlightWindows</key>
@@ -1625,6 +1628,7 @@
 		<string>finder</string>
 		<key>systemShortcutTakeOverKeys</key>
 		<array>
+			<string>screenshotFullScreenShortcut</string>
 			<string>screenshotShortcut</string>
 		</array>
 		<key>temperatureUnit</key>
