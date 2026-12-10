@@ -1405,9 +1405,9 @@
 		<key>screenshotFreeze</key>
 		<true/>
 		<key>screenshotFullScreenShortcut</key>
-		<string>shift+command:23</string>
+		<string>control+option+command:20</string>
 		<key>screenshotFullScreenShortcutEnabled</key>
-		<true/>
+		<false/>
 		<key>screenshotHideVorssaintWindows</key>
 		<true/>
 		<key>screenshotHighlightWindows</key>
@@ -1628,7 +1628,6 @@
 		<string>finder</string>
 		<key>systemShortcutTakeOverKeys</key>
 		<array>
-			<string>screenshotFullScreenShortcut</string>
 			<string>screenshotShortcut</string>
 		</array>
 		<key>temperatureUnit</key>
