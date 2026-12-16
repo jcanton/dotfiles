@@ -53,9 +53,9 @@
 			<key>BuiltInHeadphoneOutputDevice</key>
 			<string>External Headphones</string>
 			<key>BuiltInMicrophoneDevice</key>
-			<string>MacBook Pro Microphone</string>
+			<string>MacBook Air Microphone</string>
 			<key>BuiltInSpeakerDevice</key>
-			<string>MacBook Pro Speakers</string>
+			<string>MacBook Air Speakers</string>
 		</dict>
 		<key>audioPriorityInputEnabled</key>
 		<true/>
