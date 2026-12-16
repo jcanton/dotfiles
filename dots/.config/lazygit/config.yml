@@ -4,6 +4,34 @@ os:
   edit: '[ -z "$NVIM" ] && (nvim -- {{filename}}) || (nvim --server "$NVIM" --remote-send "q" && nvim --server "$NVIM" --remote {{filename}})'
   editAtLine: '[ -z "$NVIM" ] && (nvim +{{line}} -- {{filename}}) || (nvim --server "$NVIM" --remote-send "q" && nvim --server "$NVIM" --remote {{filename}} && nvim --server "$NVIM" --remote-send ":{{line}}<CR>")'
 
+gui:
+  # Staged below unstaged instead of next to it, so both get the full width.
+  mainPanelSplitMode: vertical
+  sidePanelWidth: 0.2
+
+git:
+  # | cycles through these, + enlarges the panel. Colors follow color.diff in
+  # .gitconfig, so both look alike. Only the changed words get a background.
+  # Machines without delta get git's plain diff through cat.
+  diffRenderers:
+    - name: side-by-side
+      command: >-
+        if command -v delta >/dev/null; then
+        delta --dark --paging=never --line-numbers --syntax-theme=none
+        --file-style='yellow bold' --file-decoration-style=none
+        --hunk-header-style='line-number normal'
+        --hunk-header-line-number-style='magenta bold'
+        --hunk-header-decoration-style=none
+        --zero-style=normal
+        --minus-style=red --minus-emph-style='red #52313f'
+        --plus-style=green --plus-emph-style='green #2b485a'
+        --line-numbers-minus-style=red --line-numbers-plus-style=green
+        --line-numbers-zero-style='#3b4261'
+        --side-by-side;
+        else cat; fi
+    - name: default
+      type: rawGit
+
 keybinding:
   # Vim-like: V selects a range of lines, y copies them (in the diff view).
   # Where a view binds V or y itself (commits: paste, files/commits: copy

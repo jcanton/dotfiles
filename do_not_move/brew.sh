@@ -73,6 +73,7 @@ brew install ack
 brew install ffmpeg
 brew install gcc
 brew install git
+brew install git-delta # Side-by-side diffs in lazygit
 brew install git-lfs
 brew install gs
 brew install htop
