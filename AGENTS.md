@@ -37,6 +37,8 @@ A shell-script-based dotfiles manager. `bootstrap.sh` symlinks the files tracked
 - `~/.extra` — secrets / per-machine overrides; not committed
 - `~/.bashrc.local` — symlinked from `conditionals/.bashrc.local.*.sh` at bootstrap
 
+On santis, `.bashrc` doesn't load conda and `.exports` doesn't set `LD_LIBRARY_PATH`, because both break the ICON uenv. There, `tmi SESSION [UENV]` opens a tmux session whose panes all run in a uenv, and `loadUenv [UENV]` starts one in the current shell.
+
 ## Neovim (LazyVim)
 
 - Config lives in `dots/.config/nvim/`

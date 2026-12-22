@@ -81,7 +81,8 @@ unloadMiniconda() {
     # unalias cd cdi
     export CONDA_LOADED="no"
 }
-loadMiniconda
+# On santis it would shadow the uenv, run loadMiniconda by hand there
+[[ $CLUSTER_NAME == santis ]] || loadMiniconda
 
 #------------------------------------------------------------------------------
 # machine specific configuration

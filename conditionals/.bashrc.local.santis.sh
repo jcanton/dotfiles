@@ -1,32 +1,66 @@
+# ICON uenv, get it with: uenv image pull icon/26.7:v1
+export ICON_UENV="icon/26.7:v1"
+
+# Panes of a tmi session enter its uenv. The shell uenv starts reads this file
+# again, with UENV_MOUNT_LIST set.
+if [ -n "$TMUX" ] && [ -n "$JC_UENV" ] && [ -z "$UENV_MOUNT_LIST" ]; then
+    if uenv image inspect "$JC_UENV" >/dev/null; then
+        exec uenv start --view default "$JC_UENV"
+    fi
+    echo "No uenv $JC_UENV, this is a plain shell" >&2
+fi
+
+loadUenv() {
+    uenv start --view default "${1:-$ICON_UENV}"
+}
+
+# tmi SESSION [UENV]: create or attach to a tmux session whose panes all run in
+# UENV (default $ICON_UENV)
+tmi() {
+    local session=$1 image=${2:-$ICON_UENV} current
+    if [ -z "$session" ]; then
+        echo "Usage: tmi SESSION [UENV]" >&2
+        return 1
+    fi
+    if tmux has-session -t "=$session" 2>/dev/null; then
+        current=$(tmux show-environment -t "=$session" JC_UENV 2>/dev/null)
+        current=${current#JC_UENV=}
+        if [ -z "$current" ]; then
+            echo "tmi: $session has no uenv, attach to it with tma" >&2
+            return 1
+        elif [ -n "$2" ] && [ "$current" != "$2" ]; then
+            echo "tmi: $session runs in $current" >&2
+            return 1
+        fi
+    else
+        uenv image inspect "$image" >/dev/null || return
+        # A tmux server started in a uenv keeps all its sessions in that uenv
+        if tmux show-environment -g UENV_MOUNT_LIST &>/dev/null ||
+            { [ -n "$UENV_MOUNT_LIST" ] && ! tmux list-sessions &>/dev/null; }; then
+            echo "tmi: the tmux server must be started outside a uenv" >&2
+            return 1
+        fi
+        tmux -u new-session -d -s "$session" -e JC_UENV="$image" || return
+    fi
+    if [ -n "$TMUX" ]; then
+        tmux switch-client -t "=$session"
+    else
+        tmux -u attach -t "=$session"
+    fi
+}
+
 alias sq='squeue -u jcanton -o "%.8i %.8u %.7a %.9P %.30j %.8T %.13S %.10M %.10L %.6D %.5C %.11r %E"'
-alias sc='cd $SCRATCH'
 export PROJECT="/capstor/store/cscs/userlab/cwd01/jcanton"
 alias pr='cd $PROJECT'
 
-alias l="ls -F"
-alias la="ls -lFh"
-alias ll="ls -lAFh"
-alias lsd="ls -lF | grep --color=never '^d'"
+# The self-built nvim doesn't find its runtime by itself
+export VIMRUNTIME="$HOME/.local/repo/neovim/runtime"
 
-alias ..="cd .."
-alias ...="cd ../.."
-alias ....="cd ../../.."
-alias .....="cd ../../../.."
-alias g="git"
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
 
-alias tm='tmux -u'
-alias tml='tmux ls'
-alias tmn='tmux -u new -s'
-alias tma='tmux -u attach -t'
-
-shopt -s extglob
-shopt -s globstar
-
-# # ufficial uenv
-# uenv image pull icon/26.7:v1
-loadUenv() {
-    uenv start --view default icon/26.7:v1
-}
+[ -r "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 export UV_CACHE_DIR=/capstor/store/cscs/userlab/cwd01/jcanton/.uv-cache
 export UV_LINK_MODE=hardlink
@@ -47,18 +81,6 @@ useUenvCompilers() {
 }
 useUenvCompilers
 
-# activate / deactivate virtual environment
-function va() {
-    if [ -n "$1" ]; then
-        source "./$1/.venv/bin/activate"
-    else
-        source .venv/bin/activate
-    fi
-}
-function vd() {
-    deactivate
-}
-
 #export GT4PY_BUILD_CACHE_DIR=/capstor/scratch/cscs/jcanton/gt4py_cache/
 
 function buildIcon4py() {
@@ -75,8 +97,6 @@ function buildIcon4py() {
 }
 export GT4PY_BUILD_CACHE_LIFETIME=persistent
 export GT4PY_UNSTRUCTURED_HORIZONTAL_HAS_UNIT_STRIDE=1
-
-export LD_LIBRARY_PATH=/user-environment/linux-sles15-neoverse_v2/gcc-13.2.0/nvhpc-25.1-tsfur7lqj6njogdqafhpmj5dqltish7t/Linux_aarch64/25.1/compilers/lib:$LD_LIBRARY_PATH
 
 export ICON4PY_ENABLE_TESTDATA_DOWNLOAD=false
 
