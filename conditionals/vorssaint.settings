@@ -18,8 +18,6 @@
 		<true/>
 		<key>appUpdatesRules</key>
 		<string>[]</string>
-		<key>appVolumesArePositions</key>
-		<true/>
 		<key>audioPriorityDeviceNames</key>
 		<dict>
 			<key>10AC32A1-0000-0000-341D-0104B5502178</key>
@@ -49,7 +47,7 @@
 			<key>BC-87-FA-A1-1D-94:input</key>
 			<string>Earmuffs</string>
 			<key>BC-87-FA-A1-1D-94:output</key>
-			<string>Earmuffs</string>
+			<string>BC-87-FA-A1-1D-94:output</string>
 			<key>BuiltInHeadphoneOutputDevice</key>
 			<string>External Headphones</string>
 			<key>BuiltInMicrophoneDevice</key>
@@ -245,6 +243,8 @@
 		<false/>
 		<key>dockClickMinimize</key>
 		<false/>
+		<key>dockPreviewAppScope</key>
+		<string>all</string>
 		<key>dockPreviewBackgroundOpacity</key>
 		<real>1.0</real>
 		<key>dockPreviewCurrentSpaceOnly</key>
@@ -259,6 +259,8 @@
 		<false/>
 		<key>dockPreviewQuitAppOnClose</key>
 		<false/>
+		<key>dockPreviewSelectedApps</key>
+		<array/>
 		<key>extraBrightnessEnabled</key>
 		<false/>
 		<key>extraBrightnessLevel</key>
@@ -657,6 +659,8 @@
 		<false/>
 		<key>menuBarPreset</key>
 		<string>dense</string>
+		<key>menuBarReadingClicks</key>
+		<false/>
 		<key>menuBarSeparateMetrics</key>
 		<false/>
 		<key>menuBarUsageBarCriticalColor</key>
@@ -968,7 +972,7 @@
 		<key>notchHoverInFullscreen</key>
 		<false/>
 		<key>notchIdleContent</key>
-		<string>music</string>
+		<string>none</string>
 		<key>notchIncludeOtherPlayers</key>
 		<true/>
 		<key>notchInputSource</key>
@@ -1367,6 +1371,8 @@
 		<key>screenOCRShortcutEnabled</key>
 		<false/>
 		<key>screenOCRShowCaptureMenuOnShortcut</key>
+		<true/>
+		<key>screenOCRShowCopyConfirmation</key>
 		<true/>
 		<key>screenQRShortcut</key>
 		<string>control+option+command:11</string>
@@ -1798,7 +1804,7 @@
 		<false/>
 	</dict>
 	<key>vorssaintBackupAppVersion</key>
-	<string>3.4.6</string>
+	<string>3.4.7</string>
 	<key>vorssaintBackupVersion</key>
 	<integer>1</integer>
 </dict>
