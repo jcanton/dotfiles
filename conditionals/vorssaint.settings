@@ -33,13 +33,19 @@
 			<key>58-18-62-AD-A9-27:input</key>
 			<string>WF-1000XM5</string>
 			<key>58-18-62-AD-A9-27:output</key>
-			<string>WF-1000XM5</string>
+			<string>58-18-62-AD-A9-27:output</string>
+			<key>AppleUSBAudioEngine:Hügelton Instruments:Felucca:100000:2</key>
+			<string>Felucca</string>
 			<key>AppleUSBAudioEngine:Nureva Inc.:HDL200:AF021Y20W400282 :1,2</key>
 			<string>AppleUSBAudioEngine:Nureva Inc.:HDL200:AF021Y20W400282 :1,2</string>
 			<key>AppleUSBAudioEngine:Shure Inc:Shure MV7:1113000:2,1</key>
 			<string>Shure MV7</string>
 			<key>AppleUSBAudioEngine:Unknown Manufacturer:C922 Pro Stream Webcam:656E92BF:3</key>
 			<string>C922 Pro Stream Webcam</string>
+			<key>AppleUSBAudioEngine:Unknown Manufacturer:FM-1:551B8096A0CB0002:1</key>
+			<string>FM-1 Audio</string>
+			<key>AppleUSBAudioEngine:Unknown Manufacturer:FM-1:551B8096A0CB0002:2</key>
+			<string>FM-1 Audio</string>
 			<key>AppleUSBAudioEngine:Unknown Manufacturer:HD Pro Webcam C920:1110000:3</key>
 			<string>HD Pro Webcam C920</string>
 			<key>AppleUSBAudioEngine:Unknown Manufacturer:HD Pro Webcam C920:F72175AF:3</key>
@@ -68,6 +74,8 @@
 			<string>AppleUSBAudioEngine:Unknown Manufacturer:HD Pro Webcam C920:1110000:3</string>
 			<string>AppleUSBAudioEngine:Nureva Inc.:HDL200:AF021Y20W400282 :1,2</string>
 			<string>AppleUSBAudioEngine:Unknown Manufacturer:HD Pro Webcam C920:F72175AF:3</string>
+			<string>AppleUSBAudioEngine:Unknown Manufacturer:FM-1:551B8096A0CB0002:2</string>
+			<string>AppleUSBAudioEngine:Hügelton Instruments:Felucca:100000:2</string>
 		</array>
 		<key>audioPriorityOutputEnabled</key>
 		<true/>
@@ -83,6 +91,7 @@
 			<string>10AC32A1-0000-0000-341D-0104B5502178</string>
 			<string>AppleUSBAudioEngine:Nureva Inc.:HDL200:AF021Y20W400282 :1,2</string>
 			<string>38A30A33-0000-0000-301F-0103808F5078</string>
+			<string>AppleUSBAudioEngine:Unknown Manufacturer:FM-1:551B8096A0CB0002:1</string>
 		</array>
 		<key>autoCheckUpdates</key>
 		<true/>
