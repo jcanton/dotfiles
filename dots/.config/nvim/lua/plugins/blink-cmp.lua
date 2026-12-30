@@ -4,7 +4,7 @@ return {
     opts = function(_, opts)
         -- Off by default in these filetypes; <leader>uk still toggles per buffer.
         -- Snacks picker inputs are prompt buffers, which blink already skips.
-        local disabled_filetypes = { "gitcommit", "gitrebase", "markdown" }
+        local disabled_filetypes = { "gitcommit", "gitrebase" }
 
         local function enabled()
             if vim.b.completion ~= nil then
@@ -39,6 +39,9 @@ return {
             min_keyword_length = 8,
             max_items = 5,
         }
+        -- Links, headings and file paths, no word or snippet popups in prose
+        opts.sources.per_filetype = opts.sources.per_filetype or {}
+        opts.sources.per_filetype.markdown = { "lsp", "path" }
 
         return opts
     end,
