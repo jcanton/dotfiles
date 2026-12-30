@@ -10,10 +10,13 @@ gui:
   sidePanelWidth: 0.2
 
 git:
-  # | cycles through these, + enlarges the panel. Colors follow color.diff in
-  # .gitconfig, so both look alike. Only the changed words get a background.
+  # The first is the default, | or \ toggles, + enlarges the panel. Colors follow
+  # color.diff in .gitconfig, so both look alike. Only the changed words get a
+  # background.
   # Machines without delta get git's plain diff through cat.
   diffRenderers:
+    - name: default
+      type: rawGit
     - name: side-by-side
       command: >-
         if command -v delta >/dev/null; then
@@ -29,8 +32,6 @@ git:
         --line-numbers-zero-style='#3b4261'
         --side-by-side;
         else cat; fi
-    - name: default
-      type: rawGit
 
 keybinding:
   # Vim-like: V selects a range of lines, y copies them (in the diff view).
