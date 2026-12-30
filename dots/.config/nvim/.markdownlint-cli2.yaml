@@ -1,0 +1,4 @@
+# Base config, a repo's own markdownlint config adds to it
+config:
+  # Line length is up to the formatter, which only runs on manual save
+  MD013: false
