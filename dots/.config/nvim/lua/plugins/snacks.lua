@@ -47,6 +47,15 @@ return {
                         },
                     },
                 },
+                -- keymap search (<leader>sk): leave out the path of the file that
+                -- defines the keymap, almost any search matches it
+                keymaps = {
+                    transform = function(item)
+                        if item.file and vim.endswith(item.text, item.file) then
+                            item.text = item.text:sub(1, -#item.file - 1)
+                        end
+                    end,
+                },
                 -- notification history (<leader>n): y / <c-y> copies the
                 -- message to the clipboard
                 notifications = {
