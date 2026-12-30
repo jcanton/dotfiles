@@ -1,0 +1,4 @@
+# Base config, a repo's own markdownlint config adds to it
+config:
+  # Line length is up to the formatter: 80 columns, or no wrapping in the Obsidian vaults
+  MD013: false

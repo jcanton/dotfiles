@@ -41,6 +41,7 @@ CONDITIONALS=$REPO/conditionals
 BACKUP=$REPO/originals/$(date +%Y%m%d-%H%M%S)
 AGENT_CONFIG=$(dirname "$REPO")/agent-config
 AGENT_CONFIG_URL=https://github.com/jcanton/agent-config.git
+HOOK_MARKER='Installed by bootstrap.sh'
 
 dry_run=false
 # Directories a dry run pretends to have made, one per line.
@@ -189,25 +190,33 @@ detect_profile() {
     done
 }
 
-install_hooks() { # make pulls in repo $1 run its script $2 with the option $3
-    local repo=$1 script=$2 option=$3 marker='Installed by bootstrap.sh' hooks hook content
+write_hook() { # write the git hook $2 of repo $1 with the content $3
+    local repo=$1 hook=$2 content=$3 hooks
     hooks=$(git -C "$repo" rev-parse --git-path hooks)
     if [[ $hooks != /* ]]; then hooks=$repo/$hooks; fi
-    content=$(printf '#!/bin/sh\n# %s in dotfiles: link what the pull added.\nexec "%s/%s" %s\n' "$marker" "$repo" "$script" "$option")
+    if [[ -e $hooks/$hook && $(<"$hooks/$hook") == "$content" ]]; then return 0; fi
+    if [[ -e $hooks/$hook ]] && ! grep -q "$HOOK_MARKER" "$hooks/$hook"; then
+        echo "bootstrap.sh: $hooks/$hook exists, not replacing it" >&2
+        return 0
+    fi
+    if ! $dry_run; then
+        mkdir -p "$hooks"
+        echo "$content" >"$hooks/$hook"
+        chmod +x "$hooks/$hook"
+    fi
+    echo "hook    ${repo##*/} $hook"
+}
+
+install_hooks() { # make pulls in repo $1 run its script $2 with the option $3, and commits run pre-commit
+    local repo=$1 script=$2 option=$3 hook content
+    content=$(printf '#!/bin/sh\n# %s in dotfiles: link what the pull added.\nexec "%s/%s" %s\n' "$HOOK_MARKER" "$repo" "$script" "$option")
     # A pull that fast-forwards runs post-merge, one that rebases post-rewrite.
     for hook in post-merge post-rewrite; do
-        if [[ -e $hooks/$hook && $(<"$hooks/$hook") == "$content" ]]; then continue; fi
-        if [[ -e $hooks/$hook ]] && ! grep -q "$marker" "$hooks/$hook"; then
-            echo "bootstrap.sh: $hooks/$hook exists, not replacing it" >&2
-            continue
-        fi
-        if ! $dry_run; then
-            mkdir -p "$hooks"
-            echo "$content" >"$hooks/$hook"
-            chmod +x "$hooks/$hook"
-        fi
-        echo "hook    ${repo##*/} $hook"
+        write_hook "$repo" "$hook" "$content"
     done
+    # Not `pre-commit install`: its hook points into uvx's cache, which can be pruned
+    content=$(printf '#!/bin/sh\n# %s in dotfiles: format the staged Markdown.\ncommand -v uvx >/dev/null || { echo "uvx not found, skipping pre-commit" >&2; exit 0; }\nexec uvx pre-commit run\n' "$HOOK_MARKER")
+    write_hook "$repo" pre-commit "$content"
 }
 
 setup_agent_config() {

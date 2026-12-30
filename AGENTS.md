@@ -8,11 +8,11 @@ A shell-script-based dotfiles manager. `bootstrap.sh` symlinks the files tracked
 
 ## Key commands
 
-| Task | Command |
-|---|---|
-| Install / re-link dotfiles | `./bootstrap.sh` (executed, never sourced; `--dry-run` previews) |
-| Update | `dotsync` (in `.functions`) pulls this repo and agent-config, then pushes their local commits; the post-merge/post-rewrite hooks bootstrap installs re-run `bootstrap.sh --links-only` and agent-config's `install.sh --force` |
-| Install Homebrew packages | `bash do_not_move/brew.sh` (manual, one-time; not called by bootstrap) |
+| Task                       | Command                                                                                                                                                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Install / re-link dotfiles | `./bootstrap.sh` (executed, never sourced; `--dry-run` previews)                                                                                                                                                               |
+| Update                     | `dotsync` (in `.functions`) pulls this repo and agent-config, then pushes their local commits; the post-merge/post-rewrite hooks bootstrap installs re-run `bootstrap.sh --links-only` and agent-config's `install.sh --force` |
+| Install Homebrew packages  | `bash do_not_move/brew.sh` (manual, one-time; not called by bootstrap)                                                                                                                                                         |
 
 ## Directory layout
 
@@ -56,11 +56,11 @@ On santis, `.bashrc` doesn't load conda and `.exports` doesn't set `LD_LIBRARY_P
 
 Configs live in `dots/.config/opencode/`:
 
-| File | Symlinks to |
-|------|------------|
+| File            | Symlinks to                                        |
+| --------------- | -------------------------------------------------- |
 | `opencode.json` | `~/.config/opencode/opencode.json` (via bootstrap) |
-| `tui.json` | `~/.config/opencode/tui.json` (via bootstrap) |
-| `package.json` | `~/.config/opencode/package.json` (via bootstrap) |
+| `tui.json`      | `~/.config/opencode/tui.json` (via bootstrap)      |
+| `package.json`  | `~/.config/opencode/package.json` (via bootstrap)  |
 
 `bun.lock` and `node_modules/` stay in `~/.config/opencode/` — not managed by dotfiles. After bootstrap, run:
 
@@ -72,4 +72,6 @@ cd ~/.config/opencode && bun install
 
 `originals_*/`, `dots/.vim/autoload`, `dots/.vim/plugged`, `dots/.tmux/plugins`, `lazy-lock.json`
 
-## No CI, no tests, no pre-commit hooks
+## Checks
+
+No CI, no tests. The pre-commit hook bootstrap installs here and in agent-config formats staged Markdown with mdformat (skipped without `uvx`), `uvx pre-commit run --all-files` formats all of it. Neovim skips prettier in repos whose pre-commit config has mdformat (`lua/plugins/conform.lua`).
